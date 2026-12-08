@@ -551,7 +551,7 @@ export function seedDatabase() {
   if (!existingStart) {
     db.prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)').run('start_date', todayKey());
     db.prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)').run('week_override', 'auto');
-    db.prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)').run('target_entry', 'CDS / AFCAT');
+    db.prepare('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)').run('target_entry', 'TGC Entry');
   }
 
   const oirCount = db.prepare('SELECT COUNT(*) as c FROM oir_questions').get().c;

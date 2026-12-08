@@ -128,7 +128,7 @@ app.get('/api/dashboard', (req, res) => {
     week,
     targets,
     streak: calculateStreak(),
-    targetEntry: settings.target_entry || 'CDS / AFCAT',
+    targetEntry: settings.target_entry || 'TGC Entry',
     startDate: settings.start_date || dateKey,
     taskMap,
     recentSubmissions,
@@ -397,7 +397,7 @@ app.get('/api/settings', (_req, res) => {
   res.json({
     start_date: s.start_date || getLocalDateKey(),
     week_override: s.week_override || 'auto',
-    target_entry: s.target_entry || 'CDS / AFCAT',
+    target_entry: s.target_entry || 'TGC Entry',
     current_week: week,
     targets: getProgressiveTargets(week),
     hasGroq,

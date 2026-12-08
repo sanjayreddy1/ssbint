@@ -9,7 +9,7 @@ interface Props {
 export const SettingsPanel: React.FC<Props> = ({ onSaved }) => {
   const [startDate, setStartDate] = useState('');
   const [weekOverride, setWeekOverride] = useState('auto');
-  const [targetEntry, setTargetEntry] = useState('CDS / AFCAT');
+  const [targetEntry, setTargetEntry] = useState('TGC Entry');
   const [groqKey, setGroqKey] = useState('');
   const [geminiKey, setGeminiKey] = useState('');
   const [dbPath, setDbPath] = useState('');
