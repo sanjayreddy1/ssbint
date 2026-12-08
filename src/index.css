@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+.ssb-blur {
+  filter: blur(6px) grayscale(0.75) contrast(0.9);
+  transition: filter 0.3s ease;
+}
