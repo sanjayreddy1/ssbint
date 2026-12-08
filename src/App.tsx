@@ -28,10 +28,20 @@ import { SettingsPanel } from './components/SettingsModal';
 export function App() {
   const [view, setView] = useState<ActiveView>('dashboard');
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
 
   const refreshDashboard = () => {
-    api.getDashboard().then(setDashboard).catch(console.error);
+    setLoadError(null);
+    api
+      .getDashboard()
+      .then((d) => {
+        setDashboard(d);
+        setLoadError(null);
+      })
+      .catch((err) => {
+        setLoadError(err?.message || 'Unable to connect to SSB server API');
+      });
   };
 
   useEffect(() => {
@@ -140,8 +150,29 @@ export function App() {
 
       {/* Main Content */}
       <main className="flex-1 p-4 md:p-8 max-w-6xl w-full mx-auto">
-        {view === 'dashboard' && dashboard && (
-          <Dashboard data={dashboard} onNavigate={handleNav} />
+        {view === 'dashboard' && (
+          dashboard ? (
+            <Dashboard data={dashboard} onNavigate={handleNav} />
+          ) : loadError ? (
+            <div className="rounded-2xl border border-rose-500/30 bg-rose-950/20 p-6 space-y-3">
+              <h2 className="text-lg font-semibold text-rose-300">Unable to load SSB Dashboard</h2>
+              <p className="text-sm text-slate-300">
+                Make sure this app is deployed as a <strong>Render Web Service</strong> (running{' '}
+                <code>npm start</code> with Node 22+/24), not a Static-only site.
+              </p>
+              <p className="text-xs text-rose-400 font-mono">{loadError}</p>
+              <button
+                onClick={refreshDashboard}
+                className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm"
+              >
+                Retry Connection
+              </button>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center text-slate-300">
+              Loading SSB Command Dashboard...
+            </div>
+          )
         )}
         {view === 'calendar' && <CalendarTracker />}
         {view === 'oir' && <OirModule onComplete={refreshDashboard} />}
